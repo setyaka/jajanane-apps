@@ -1,0 +1,44 @@
+name: Fase 1 MVP Database
+description: Tracker untuk implementasi Fase 1 MVP Database per ADR 0001
+title: "[Fase 1] MVP Database - "
+labels: ["fase-1", "database", "mvp"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 📋 Fase 1: Fondasi Database Lokal & Enkripsi SQLCipher
+        Referensi: [ADR 0001](docs/adr/0001-master-roadmap-and-architecture.md#fase-1-fondasi-database-lokal--enkripsi-sqlcipher)
+
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Task List
+      options:
+        - label: Gradle Configuration (settings.gradle.kts, build.gradle.kts, app/build.gradle.kts)
+          required: true
+        - label: Entity Classes (7) - RawMaterial, WipItem, WipBatch, WipRecipe, Product, Recipe, Transaction
+          required: true
+        - label: DAO Interfaces (7) - dengan query FIFO, stock management, COGM/COGS
+          required: true
+        - label: AppDatabase dengan SQLCipher (AES-256, PBKDF2 256k, HMAC_SHA512, WAL mode)
+          required: true
+        - label: Repository Layer (7) - wrapping DAO dengan business logic
+          required: true
+        - label: Core Engine (3) - WipBatchCostingEngine, BomRecipeEngine, StockMutationService
+          required: true
+        - label: Koin DI Modules - DatabaseModule, SecurityModule, JajananeApplication
+          required: true
+        - label: Pure Kotlin core-engine module untuk JVM unit testing
+          required: true
+        - label: Unit Tests - CogmCogsCalculationTest (15+ test methods)
+          required: true
+        - label: CI/CD Pipeline - GitHub Actions workflow
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Catatan Tambahan
+      description: Blocker, dependency, atau informasi tambahan
+      placeholder: Contoh: Menunggu design decision untuk margin default...

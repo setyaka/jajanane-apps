@@ -1,0 +1,38 @@
+name: Fase 2 Core Engine
+description: Tracker untuk implementasi Fase 2 Core Engine per ADR 0001
+title: "[Fase 2] Core Engine - "
+labels: ["fase-2", "core-engine", "business-logic"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚙️ Fase 2: Core Engine (BOM, WIP Dinamis & Kalkulator COGM/COGS)
+        Referensi: [ADR 0001](docs/adr/0001-master-roadmap-and-architecture.md#fase-2-core-engine-bom-wip-dinamis--kalkulator-cogmcogs)
+
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Task List
+      options:
+        - label: WipBatchCostingEngine - FIFO & Weighted Average implementation
+          required: true
+        - label: BomRecipeEngine - Recursive COGM/COGS calculation dengan multi-level BOM
+          required: true
+        - label: StockMutationService - Atomic transactions untuk purchase/production/sale/return/adjustment
+          required: true
+        - label: Integration tests untuk complete flow purchase -> production -> sale
+          required: true
+        - label: Edge cases: circular dependency, zero stock, negative adjustments
+          required: true
+        - label: Performance tests untuk large BOM trees
+          required: true
+        - label: Documentation di domain-cogm-cogs.md
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Catatan Tambahan
+      description: Blocker, dependency, atau informasi tambahan
+      placeholder: Contoh: Perlu validasi rumus COGM dengan finance team...

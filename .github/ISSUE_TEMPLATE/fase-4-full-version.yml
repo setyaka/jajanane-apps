@@ -1,0 +1,52 @@
+name: Fase 4 Full Version
+description: Tracker untuk implementasi Fase 4 Full Version per ADR 0001
+title: "[Fase 4] Full Version - "
+labels: ["fase-4", "full-version", "client-server", "anti-fraud"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🌐 Fase 4: Full UI & Branching Versi Full (Client-Server + Anti-Fraud)
+        Referensi: [ADR 0001](docs/adr/0001-master-roadmap-and-architecture.md#fase-4-full-ui--branching-versi-full)
+
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Task List
+      options:
+        - label: Jetpack Compose UI - Master Dashboard (Versi Full)
+          required: true
+        - label: Jetpack Compose UI - Raw Material Management
+          required: true
+        - label: Jetpack Compose UI - WIP Production & Batch Management
+          required: true
+        - label: Jetpack Compose UI - Product & Recipe Management
+          required: true
+        - label: Jetpack Compose UI - Transaction History & Audit Log
+          required: true
+        - label: Ktor Server - REST API untuk sync (client-server)
+          required: true
+        - label: mDNS/Bonjour discovery untuk auto-connect client ke server
+          required: true
+        - label: Anti-Fraud: Role-based access (Owner/Manager/Kasir/Gudang)
+          required: true
+        - label: Anti-Fraud: Audit log tamper-proof (hash chain)
+          required: true
+        - label: Anti-Fraud: API Key provisioning & rotation
+          required: true
+        - label: Client App (HP Mobile) - simplified UI untuk Kasir/Gudang
+          required: true
+        - label: Sync engine: offline-first, conflict resolution
+          required: true
+        - label: End-to-end integration tests
+          required: true
+        - label: Release signing & Play Store / APK distribution setup
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Catatan Tambahan
+      description: Blocker, dependency, atau informasi tambahan
+      placeholder: Contoh: Perlu setup VPS untuk staging server...

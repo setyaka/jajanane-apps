@@ -1,0 +1,38 @@
+name: Fase 3 Chat Parser + AI
+description: Tracker untuk implementasi Fase 3 Chat Parser & AI per ADR 0001
+title: "[Fase 3] Chat Parser + AI - "
+labels: ["fase-3", "chat-parser", "ai", "nlp"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🤖 Fase 3: Chat Asisten / Text Parser & Uji Coba (Test)
+        Referensi: [ADR 0001](docs/adr/0001-master-roadmap-and-architecture.md#fase-3-chat-asisten--text-parser--uji-coba-test)
+
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Task List
+      options:
+        - label: Regex-based parser untuk pola transaksi sederhana (beli/jual/produksi)
+          required: true
+        - label: Local LLM integration (llama.cpp) untuk parsing natural language
+          required: true
+        - label: Fallback chain: Regex -> Local LLM -> Cloud API
+          required: true
+        - label: Intent classification & entity extraction
+          required: true
+        - label: Confirmation dialog untuk aksi destructif (void, adjust stock)
+          required: true
+        - label: Unit tests: parser accuracy, fallback behavior
+          required: true
+        - label: Integration test: chat input -> database mutation
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Catatan Tambahan
+      description: Blocker, dependency, atau informasi tambahan
+      placeholder: Contoh: Evaluasi model llama.cpp size vs accuracy...
