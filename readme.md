@@ -136,20 +136,20 @@ Seluruh pekerjaan teknis dan ADR turunan (`ADR 0002+`) wajib mengacu pada fase d
 ## 🛠️ Panduan Eksekusi Agen
 
 1. **Sebelum Menulis atau Mengubah Kode**
-   - Baca `context.md` dan `docs/database-schema.md` agar nama tabel, kolom, dan istilah bisnis konsisten
-   - Periksa `docs/adr/0001-master-roadmap-and-architecture.md` serta ADR turunan yang aktif untuk memastikan tugas sesuai fase dan issue yang sedang dikerjakan
-   - Prioritaskan logika inti & pengujian di Fase 1–3 sebelum membangun tampilan visual penuh di Fase 4
+    - Baca `context.md` dan `docs/database-schema.md` agar nama tabel, kolom, dan istilah bisnis konsisten
+    - Periksa `docs/adr/0001-master-roadmap-and-architecture.md` serta ADR turunan yang aktif untuk memastikan tugas sesuai fase dan issue yang sedang dikerjakan
+    - Prioritaskan logika inti & pengujian di Fase 1–3 sebelum membangun tampilan visual penuh di Fase 4
 
 2. **Standar Pengujian (Wajib di Fase 2 & Fase 3)**
-   - Setiap penambahan atau perubahan *logic* pada konversi WIP, *batch costing*, kalkulasi COGM/COGS, atau *chat parser* wajib disertai **skenario uji coba (*test case*)** konkret (contoh input teks dapur/kasir, perubahan stok, dan hasil perhitungan modal/COGM/COGS)
+    - Setiap penambahan atau perubahan *logic* pada konversi WIP, *batch costing*, kalkulasi COGM/COGS, atau *chat parser* wajib disertai **skenario uji coba (*test case*)** konkret (contoh input teks dapur/kasir, perubahan stok, dan hasil perhitungan modal/COGM/COGS)
 
 3. **Aturan Pembuatan ADR Turunan (`0002+`)**
-   - Dokumentasikan keputusan teknis penting ke file baru `docs/adr/000X-judul-keputusan.md`
-   - Cantumkan header wajib: `Status`: Proposed / Accepted / Superseded, `Mengacu pada`: `ADR 0001` (sebutkan Fase dan Issue terkait)
+    - Dokumentasikan keputusan teknis penting ke file baru `docs/adr/000X-judul-keputusan.md`
+    - Cantumkan header wajib: `Status`: Proposed / Accepted / Superseded, `Mengacu pada`: `ADR 0001` (sebutkan Fase dan Issue terkait)
 
 4. **Penanganan Konflik & Scope Drift**
-   - **Konflik Keputusan**: Jika permintaan baru bertentangan dengan keputusan di `ADR 0001` atau ADR turunan berstatus `Accepted`, **jangan mengubah aturan/kode secara diam-diam**. Tampilkan peringatan: `[KONFLIK ADR-000X]: <penjelasan konflik dan opsi penyelesaian>`
-   - **Lompat Fase**: Jika tugas meminta fitur dari fase berikutnya sebelum fondasi fase sebelumnya siap, beri tahu ketergantungannya terlebih dahulu sebelum mengeksekusi kode
+    - **Konflik Keputusan**: Jika permintaan baru bertentangan dengan keputusan di `ADR 0001` atau ADR turunan berstatus `Accepted`, **jangan mengubah aturan/kode secara diam-diam**. Tampilkan peringatan: `[KONFLIK ADR-000X]: <penjelasan konflik dan opsi penyelesaian>`
+    - **Lompat Fase**: Jika tugas meminta fitur dari fase berikutnya sebelum fondasi fase sebelumnya siap, beri tahu ketergantungannya terlebih dahulu sebelum mengeksekusi kode
 
 ---
 
@@ -171,5 +171,107 @@ jajanane-apps/
 │       ├── workflow.md             <- Workflow & standar eksekusi
 │       └── (file lain)
 └── .github/
+    ├── workflows/
+    │   └── ci.yml              <- CI/CD Pipeline GitHub Actions
     └── issue_template/
-        └── sprint-task.md  <- Template tugas per fase
+        ├── sprint-task.md          <- Template tugas per sprint
+        ├── fase-1-mvp-database.yml    <- Issue #1 Fase 1 MVP Database
+        ├── fase-2-core-engine.yml     <- Issue #2 & #3 Fase 2 Core Engine
+        ├── fase-3-chat-parser.yml     <- Issue #4 Fase 3 Chat Parser + AI
+        └── fase-4-full-version.yml    <- Issue #5-8 Fase 4 Full Version
+```
+
+---
+
+## 🔗 GitHub Issues & Commit Linking
+
+### Status Issues (per ADR 0001)
+
+| Issue | Fase | Template | Status | Deskripsi |
+|-------|------|----------|--------|-----------|
+| **#1** | Fase 1 | `fase-1-mvp-database.yml` | ✅ **Code Complete** | Database schema, SQLCipher, entities, DAOs, repositories, engines, DI, tests, CI |
+| **#2** | Fase 2 | `fase-2-core-engine.yml` | 📝 Template ready | WIP Batch Costing Engine |
+| **#3** | Fase 2 | `fase-2-core-engine.yml` | 📝 Template ready | BomRecipeEngine COGM/COGS |
+| **#4** | Fase 3 | `fase-3-chat-parser.yml` | 📝 Template ready | Chat Parser & Testing |
+| **#5** | Fase 4 | `fase-4-full-version.yml` | 📝 Template ready | Full UI Versi Lite |
+| **#6** | Fase 4 | `fase-4-full-version.yml` | 📝 Template ready | Client-Server Architecture |
+| **#7** | Fase 4 | `fase-4-full-version.yml` | 📝 Template ready | Anti-Fraud & Audit |
+| **#8** | Fase 4 | `fase-4-full-version.yml` | 📝 Template ready | WhatsApp Auto-Screening |
+
+> **Catatan**: Issues belum dibuat di GitHub. Buat manual via GitHub UI menggunakan template di `.github/ISSUE_TEMPLATE/`.
+
+### Aturan Linking Commit ke Issue (Wajib)
+
+Untuk memastikan CI `issue-coverage` job mendeteksi keterkaitan:
+
+```bash
+# Format commit message yang benar:
+git commit -m "feat: implement WipBatchCostingEngine FIFO #2"
+git commit -m "fix: handle zero yield in BomRecipeEngine #3"
+git commit -m "test: add integration test for purchase->production->sale #1"
+git commit -m "docs: update ADR 0002 for Fase 2 decisions #2 #3"
+```
+
+**Aturan:**
+1. **Setiap commit** yang terkait issue wajib menyertakan `#nomor-issue` di akhir pesan
+2. **Satu commit** bisa referensi multiple issues: `#2 #3`
+3. **Branch naming**: `feature/issue-2-wip-costing`, `fix/issue-3-cogm-calculation`
+4. **PR title**: `[#2] feat: WipBatchCostingEngine FIFO implementation`
+5. CI `issue-coverage` job akan scan commit messages dan melaporkan issue yang ter-cover
+
+### CI Pipeline (`.github/workflows/ci.yml`)
+
+| Job | Trigger | Deskripsi |
+|-----|---------|-----------|
+| `gradle-validate` | push, PR | Compile Debug (lite/full) + core-engine |
+| `core-engine-tests` | push, PR | Run 15+ unit tests (JVM, no Android) |
+| `lint` | push, PR | Android Lint + ktlint |
+| `issue-coverage` | push, PR | Scan commit messages untuk `#issue-number` |
+| `security-scan` | push, PR | OWASP Dependency Check (fail CVSS ≥ 7) |
+| `build-apk` | push to main | Build debug APK (lite & full) |
+| `summary` | always | Overall pass/fail status |
+
+---
+
+## 📋 Panduan Membuat GitHub Issues (Manual)
+
+Karena `gh` CLI belum terinstall, buat issue via GitHub Web UI:
+
+1. Buka: `https://github.com/setyaka/jajanane-apps/issues/new/choose`
+2. Pilih template sesuai fase:
+   - **Fase 1 MVP Database** → untuk issue #1 (sudah complete, buat untuk tracking)
+   - **Fase 2 Core Engine** → untuk issue #2 & #3
+   - **Fase 3 Chat Parser + AI** → untuk issue #4
+   - **Fase 4 Full Version** → untuk issue #5-8
+3. Isi title: `[Fase X] Deskripsi Singkat`
+4. Centang task-list yang relevan
+5. Assign ke diri sendiri, add labels otomatis dari template
+6. Submit
+
+### Urutan Prioritas (per ADR 0001)
+
+1. **Issue #1** (Fase 1) ✅ Done - create untuk tracking/closing
+2. **Issue #2** (Fase 2) - WipBatchCostingEngine
+3. **Issue #3** (Fase 2) - BomRecipeEngine COGM/COGS
+4. **Issue #4** (Fase 3) - Chat Parser
+5. **Issue #5** (Fase 4) - UI Versi Lite
+6. **Issue #6** (Fase 4) - Client-Server
+7. **Issue #7** (Fase 4) - Anti-Fraud
+8. **Issue #8** (Fase 4) - WhatsApp Screening
+
+---
+
+## ⚠️ Aturan Baru: Setiap Step Harus Terhubung ke Issue & MD
+
+**Wajib diperbarui saat ada rule/action baru:**
+
+| Trigger | Aksi Wajib |
+|---------|------------|
+| Membuat commit baru | Tambah `#issue-number` di commit message |
+| Menambah aturan/konvensi baru | Update `readme.md` section terkait + `agents.md` / `workflow.md` |
+| Membuat ADR baru (`0002+`) | Update tabel roadmap di `readme.md` & `ADR 0001` |
+| Menambah template issue | Update tabel di section "Status Issues" di atas |
+| Menambah job CI | Update tabel "CI Pipeline" di atas |
+| Menambah dependensi baru | Update `app/build.gradle.kts` + dokumentasikan di `readme.md` jika breaking |
+
+> **Prinsip**: Documentation as Code — setiap perubahan teknis wajib tercermin di markdown terdekat.
