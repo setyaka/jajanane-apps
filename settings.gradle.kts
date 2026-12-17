@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "JajananeApps"
 include(":app")
+include(":core-engine")

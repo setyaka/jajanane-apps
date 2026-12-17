@@ -105,6 +105,15 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 
+    // Security - AndroidX Security Crypto (for EncryptedSharedPreferences & Keystore)
+    val security_crypto_version = "1.1.0-alpha06"
+    implementation("androidx.security:security-crypto:$security_crypto_version")
+    implementation("androidx.security:security-identity-credential:1.0.0-alpha03")
+
+    // Logging - Timber
+    val timber_version = "5.0.1"
+    implementation("com.jakewharton.timber:timber:$timber_version")
+
     // Database: Room + SQLCipher
     val room_version = "2.6.1"
     val sqlcipher_version = "4.5.7"
