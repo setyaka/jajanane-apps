@@ -233,6 +233,15 @@ interface DomainRepository<T, ID> {
     suspend fun deleteAll()
     suspend fun existsById(id: ID): Boolean
     suspend fun count(): Long
+    suspend fun update(entity: T)
+
+    /**
+     * Query methods for common lookup patterns.
+     * Default implementations return empty list; override in concrete implementations.
+     */
+    suspend fun findByWipId(wipId: Long): List<T> = emptyList()
+    suspend fun findByProductId(productId: Long): List<T> = emptyList()
+    suspend fun findByRawMaterialId(rawMaterialId: Long): List<T> = emptyList()
 }
 
 // ============================================================

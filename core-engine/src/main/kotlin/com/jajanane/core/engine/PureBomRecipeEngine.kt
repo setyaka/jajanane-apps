@@ -48,7 +48,7 @@ class PureBomRecipeEngine(
         val product = productRepository.findById(productId)
             ?: throw IllegalStateException("Product $productId not found")
 
-        val recipes = (recipeRepository as InMemoryRepository<Recipe, Long>).findByProductId(productId)
+        val recipes = recipeRepository.findByProductId(productId)
         if (recipes.isEmpty()) {
             throw IllegalStateException("Product $productId has no recipe defined")
         }
@@ -176,7 +176,7 @@ class PureBomRecipeEngine(
         wipId: Long,
         qtyMultiplier: Double
     ): List<RawMaterialCostItem> {
-        val wipRecipes = (wipRecipeRepository as InMemoryRepository<WipRecipe, Long>).findByWipId(wipId)
+        val wipRecipes = wipRecipeRepository.findByWipId(wipId)
         val breakdown = mutableListOf<RawMaterialCostItem>()
 
         for (recipe in wipRecipes) {
@@ -317,7 +317,7 @@ class PureBomRecipeEngine(
      * Mendapatkan daftar produk yang menggunakan bahan baku tertentu (reverse BOM).
      */
     suspend fun findProductsUsingRawMaterial(rawMaterialId: Long): List<Product> {
-        val directRecipes = (recipeRepository as InMemoryRepository<Recipe, Long>).findByRawMaterialId(rawMaterialId)
+        val directRecipes = recipeRepository.findByRawMaterialId(rawMaterialId)
         val directProductIds = directRecipes.map { it.productId }.distinct()
 
         val products = mutableListOf<Product>()
@@ -325,5 +325,12 @@ class PureBomRecipeEngine(
             productRepository.findById(productId)?.let { products.add(it) }
         }
         return products
+    }
+
+    /**
+     * Mendapatkan resep untuk produk tertentu.
+     */
+    suspend fun findRecipesByProductId(productId: Long): List<Recipe> {
+        return recipeRepository.findByProductId(productId)
     }
 }

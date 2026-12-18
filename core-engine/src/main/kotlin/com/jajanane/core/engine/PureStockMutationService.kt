@@ -47,7 +47,7 @@ class PureStockMutationService(
             stockQty = newQty,
             lastUnitCost = unitCost  // Simple: use last purchase cost
         )
-        (rawMaterialRepository as InMemoryRepository<RawMaterial, Long>).update(updated)
+        rawMaterialRepository.update(updated)
 
         return MutationResult.Success(
             mutationType = MutationType.RAW_MATERIAL_PURCHASE,
@@ -85,7 +85,7 @@ class PureStockMutationService(
             )
         }
 
-        (rawMaterialRepository as InMemoryRepository<RawMaterial, Long>).update(
+        rawMaterialRepository.update(
             rawMaterial.copy(stockQty = newQty)
         )
 
@@ -126,7 +126,7 @@ class PureStockMutationService(
         for (consumption in costResult.rawMaterialConsumption) {
             val rawMaterial = rawMaterialRepository.findById(consumption.rawMaterialId)!!
             val newStock = rawMaterial.stockQty - consumption.totalQtyConsumed
-            (rawMaterialRepository as InMemoryRepository<RawMaterial, Long>).update(
+            rawMaterialRepository.update(
                 rawMaterial.copy(stockQty = newStock)
             )
         }
@@ -152,7 +152,7 @@ class PureStockMutationService(
 
         // Tambah stok WIP item
         val updatedWip = wipItem.copy(stockQty = wipItem.stockQty + qtyToProduce)
-        (wipItemRepository as InMemoryRepository<WipItem, Long>).update(updatedWip)
+        wipItemRepository.update(updatedWip)
 
         return MutationResult.Success(
             mutationType = MutationType.WIP_PRODUCTION,
@@ -229,7 +229,7 @@ class PureStockMutationService(
             )
         }
 
-        (wipItemRepository as InMemoryRepository<WipItem, Long>).update(
+        wipItemRepository.update(
             wipItem.copy(stockQty = newQty)
         )
 
@@ -263,7 +263,7 @@ class PureStockMutationService(
             )
 
         // Ambil resep produk
-        val recipes = (bomRecipeEngine.recipeRepository as InMemoryRepository<Recipe, Long>).findByProductId(productId)
+        val recipes = bomRecipeEngine.findRecipesByProductId(productId)
         if (recipes.isEmpty()) {
             return MutationResult.Failure(
                 MutationType.PRODUCT_PRODUCTION,
@@ -303,7 +303,7 @@ class PureStockMutationService(
                     )
                 }
 
-                (rawMaterialRepository as InMemoryRepository<RawMaterial, Long>).update(
+                rawMaterialRepository.update(
                     rawMaterial.copy(stockQty = rawMaterial.stockQty - rmQtyNeeded)
                 )
             }
@@ -313,7 +313,7 @@ class PureStockMutationService(
         val previousQty = product.stockReady
         val newQty = previousQty + qtyToProduce
 
-        (productRepository as InMemoryRepository<Product, Long>).update(
+        productRepository.update(
             product.copy(stockReady = newQty)
         )
 
@@ -364,7 +364,7 @@ class PureStockMutationService(
         )
 
         // Kurangi stok produk
-        (productRepository as InMemoryRepository<Product, Long>).update(
+        productRepository.update(
             product.copy(stockReady = newQty)
         )
 
@@ -427,7 +427,7 @@ class PureStockMutationService(
         val previousQty = product.stockReady
         val newQty = previousQty + qtyReturned
 
-        (productRepository as InMemoryRepository<Product, Long>).update(
+        productRepository.update(
             product.copy(stockReady = newQty)
         )
 
@@ -489,7 +489,7 @@ class PureStockMutationService(
             )
         }
 
-        (productRepository as InMemoryRepository<Product, Long>).update(
+        productRepository.update(
             product.copy(stockReady = newQty)
         )
 

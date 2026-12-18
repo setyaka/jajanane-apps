@@ -1,13 +1,11 @@
 package com.jajanane.core.engine
 
 import com.jajanane.core.model.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 /**
  * Pure Kotlin implementation of WIP Batch Costing Engine.
  * No Android/Room dependencies - can run in JVM unit tests.
- * 
+ *
  * @see WipBatchCostingEngine (Android version)
  * @see [domain-cogm-cogs.md](../docs/agents/domain-cogm-cogs.md)
  */
@@ -26,8 +24,10 @@ class PureWipBatchCostingEngine(
         qtyToProduce: Double,
         method: CostingMethod = CostingMethod.FIFO
     ): WipProductionCostResult {
+        require(qtyToProduce > 0) { "qtyToProduce must be positive" }
+
         // 1. Ambil resep WIP
-        val recipes = (wipRecipeRepository as InMemoryRepository<WipRecipe, Long>).findByWipId(wipId)
+        val recipes = wipRecipeRepository.findByWipId(wipId)
         if (recipes.isEmpty()) {
             throw IllegalStateException("WIP item $wipId has no recipe defined")
         }
@@ -66,7 +66,7 @@ class PureWipBatchCostingEngine(
             }
         }
 
-        val unitCost = if (qtyToProduce > 0) (totalCost / qtyToProduce).toLong() else 0L
+        val unitCost = (totalCost / qtyToProduce).toLong()
 
         return WipProductionCostResult(
             totalCost = totalCost,
@@ -90,7 +90,7 @@ class PureWipBatchCostingEngine(
         for (consumption in costResult.rawMaterialConsumption) {
             val rawMaterial = rawMaterialRepository.findById(consumption.rawMaterialId)!!
             val newStock = rawMaterial.stockQty - consumption.totalQtyConsumed
-            (rawMaterialRepository as InMemoryRepository<RawMaterial, Long>).update(
+            rawMaterialRepository.update(
                 rawMaterial.copy(stockQty = newStock)
             )
         }
@@ -111,7 +111,7 @@ class PureWipBatchCostingEngine(
 
         // Update stok WIP item
         val wipItem = wipItemRepository.findById(wipId)!!
-        (wipItemRepository as InMemoryRepository<WipItem, Long>).update(
+        wipItemRepository.update(
             wipItem.copy(stockQty = wipItem.stockQty + qtyToProduce)
         )
 
@@ -148,7 +148,7 @@ class PureWipBatchCostingEngine(
             ))
 
             // Kurangi qty_remaining batch
-            (wipBatchRepository as InMemoryRepository<WipBatch, Long>).update(
+            wipBatchRepository.update(
                 batch.copy(qtyRemaining = batch.qtyRemaining - qtyToConsume)
             )
             remainingQty -= qtyToConsume
@@ -156,7 +156,7 @@ class PureWipBatchCostingEngine(
 
         // Update stok WIP item
         val wipItem = wipItemRepository.findById(wipId)!!
-        (wipItemRepository as InMemoryRepository<WipItem, Long>).update(
+        wipItemRepository.update(
             wipItem.copy(stockQty = wipItem.stockQty - qtyNeeded)
         )
 
@@ -167,7 +167,7 @@ class PureWipBatchCostingEngine(
      * Menghitung Weighted Average Cost untuk WIP item.
      */
     suspend fun calculateWeightedAverageCost(wipId: Long): Pair<Long, Long> {
-        val batches = (wipBatchRepository as InMemoryRepository<WipBatch, Long>).findByWipId(wipId)
+        val batches = wipBatchRepository.findByWipId(wipId)
         val availableBatches = batches.filter { it.qtyRemaining > 0 }
 
         if (availableBatches.isEmpty()) {
@@ -193,7 +193,7 @@ class PureWipBatchCostingEngine(
      * Mendapatkan batch WIP yang masih punya sisa stok (untuk FIFO consumption).
      */
     private suspend fun findAvailableBatchesForFifo(wipId: Long): List<WipBatch> {
-        val batches = (wipBatchRepository as InMemoryRepository<WipBatch, Long>).findByWipId(wipId)
+        val batches = wipBatchRepository.findByWipId(wipId)
         return batches
             .filter { it.qtyRemaining > 0 }
             .sortedBy { it.createdAt } // FIFO: oldest first
@@ -240,7 +240,7 @@ class PureWipBatchCostingEngine(
         val wipItem = wipItemRepository.findById(wipId)
             ?: throw IllegalStateException("WIP item $wipId not found")
 
-        val batches = (wipBatchRepository as InMemoryRepository<WipBatch, Long>).findByWipId(wipId)
+        val batches = wipBatchRepository.findByWipId(wipId)
         val availableBatches = findAvailableBatchesForFifo(wipId)
         val (totalCost, weightedAvgCost) = calculateWeightedAverageCost(wipId)
 
@@ -328,7 +328,7 @@ class InMemoryRepository<T, ID> : DomainRepository<T, ID> {
             .toList()
     }
 
-    fun update(entity: T) {
+    override suspend fun update(entity: T) {
         val id = getId(entity)
         storage[id] = entity
     }
