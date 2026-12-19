@@ -9,6 +9,10 @@ android {
     namespace = "com.jajanane"
     compileSdk = 34
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         minSdk = 26
         targetSdk = 34
@@ -33,7 +37,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
         }
         debug {
             isMinifyEnabled = false
@@ -138,14 +141,14 @@ dependencies {
 
     // Network (Full only)
     val ktor_version = "2.3.8"
-    fullImplementation("io.ktor:ktor-client-android:$ktor_version")
-    fullImplementation("io.ktor:ktor-client-tls:$ktor_version")
-    fullImplementation("io.ktor:ktor-serialization-kotlinx-json:$ktor_version")
-    fullImplementation("io.ktor:ktor-client-logging:$ktor_version")
-    fullImplementation("io.ktor:ktor-client-content-negotiation:$ktor_version")
+    add("fullImplementation", "io.ktor:ktor-client-android:$ktor_version")
+    add("fullImplementation", "io.ktor:ktor-client-tls:$ktor_version")
+    add("fullImplementation", "io.ktor:ktor-serialization-kotlinx-json:$ktor_version")
+    add("fullImplementation", "io.ktor:ktor-client-logging:$ktor_version")
+    add("fullImplementation", "io.ktor:ktor-client-content-negotiation:$ktor_version")
 
     // mDNS/Bonjour (Full only)
-    fullImplementation("androidx.zeroconf:zeroconf:1.0.0")
+    add("fullImplementation", "androidx.zeroconf:zeroconf:1.0.0")
 
     // Testing
     val junit_version = "5.10.2"
