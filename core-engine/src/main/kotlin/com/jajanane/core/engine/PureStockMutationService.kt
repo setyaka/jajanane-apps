@@ -388,7 +388,7 @@ class PureStockMutationService(
                 productId,
                 "Failed to save transaction"
             )
-        )
+        }
 
         return MutationResult.Success(
             mutationType = MutationType.PRODUCT_SALE,
